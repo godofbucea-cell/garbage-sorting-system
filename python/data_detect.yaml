@@ -1,0 +1,6 @@
+train: datasets/yaml/train\images
+val: datasets/yaml/valid\images
+test: datasets/yaml/test\images
+
+nc: 35
+names: ['can', 'carrot', 'capsule', 'daikon', 'lemon', 'medicineBottle', 'medicineBox', 'medicinePack', 'medicineBag', 'pebble', 'pill', 'plasticBottle', 'potato', 'brick', 'batteryOne', 'batteryTwo', 'batteryFive', 'tile', 'carrotLine', 'carrotLineBig', 'carrotPiece', 'carrotPieceBig', 'carrotSlice', 'carrotSliceBig', 'carrotSurface', 'carrotStem', 'daikonLine', 'daikonLineBig', 'daikonPiece', 'daikonPieceBig', 'daikonSlice', 'daikonSliceBig', 'daikonSurface', 'daikonStem', 'plasticBottleLit']

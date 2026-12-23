@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+runs/
+datasets/
+*.zip
+events.out.tfevents.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
