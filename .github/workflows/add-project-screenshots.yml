@@ -1,0 +1,36 @@
+name: Add project screenshots
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/add-project-screenshots.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write screenshots and README
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, pathlib, shutil
+          p = pathlib.Path('.github/readme-assets')
+          items = [('full_box_review_examples.png', '8f5959dc9a7a37a6471ad0eb994e7b5b2decb30e5169914bde868b462833f4ae'), ('yolo26n_val_pred.jpg', '07efcb071d8b9f620335493815729b5ccf2d6b4d45318a280cbe3fbaf6e426d4')]
+          readme = pathlib.Path('README.md')
+          assert hashlib.sha256(readme.read_bytes()).hexdigest() == '10e58c68dc98cb2d0b9a46a94c1147ad92a8067cc2916acb516c272e608c9a71', 'README changed concurrently'
+          pathlib.Path('docs/assets').mkdir(parents=True, exist_ok=True)
+          for name, digest in items:
+              data = base64.b64decode((p / (name + '.b64')).read_text(), validate=False)
+              assert hashlib.sha256(data).hexdigest() == digest
+              pathlib.Path('docs/assets', name).write_bytes(data)
+          shutil.copyfile(p / 'README.md', readme)
+          shutil.rmtree(p)
+          PY
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41882+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "docs: add project screenshots to README"
+          git push origin HEAD:main
