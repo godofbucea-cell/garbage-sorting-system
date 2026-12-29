@@ -27,6 +27,16 @@
 
 ![检测效果](training_results/val_batch0_pred.jpg)
 
+## 🖼️ 项目展示与效果截图
+
+### YOLO26n 验证集检测效果
+
+![YOLO26n 验证集检测效果](docs/assets/yolo26n_val_pred.jpg)
+
+### 数据标注人工复核示例
+
+![全图大框标注人工复核：剔除样本与保留样本](docs/assets/full_box_review_examples.png)
+
 ## 🚀 核心亮点
 
 - 👁️ **YOLOv5 实时目标检测**：支持 USB 摄像头、视频文件和 Jetson CSI 摄像头（GStreamer `nvarguscamerasrc`）三种输入。
@@ -101,6 +111,7 @@
 
 ```text
 .
+├── docs/assets/              # 项目展示与效果截图
 ├── python/
 │   ├── final.py              # 上位机主程序（USB 摄像头或视频）
 │   ├── final1.py             # 其他版本
