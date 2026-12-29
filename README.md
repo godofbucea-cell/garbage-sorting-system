@@ -276,12 +276,28 @@ best.val(data=str(config), device="0", imgsz=640, batch=1, workers=0, plots=True
 
 ```text
 .
-├── docs/assets/              # YOLO26n 检测效果与数据人工复核截图
+├── audit_dataset.py          # 标注静态规则审计与感知哈希近重复检查
+├── clean_dataset.py          # 生成清洗后的数据集副本
+├── review_server.py          # 本地 Web 人工复核台（全图大框逐张确认）
+├── train_full.py             # 未清洗全量数据的基线训练
+├── train_v2.py               # YOLO26 清洗数据训练（少数类过采样、AMP、余弦学习率）
+├── laptop.py                 # 便携训练与评估实验
+├── studio.cmd                # Windows 启动识别与分拣实验台
+├── preview.cmd               # Windows 启动图片或摄像头预览
+├── docs/
+│   ├── assets/               # YOLO26n 检测效果与数据人工复核截图
+│   └── data_cleaning_and_training_log.md   # 数据清洗与训练优化记录
 ├── python/
-│   ├── final.py              # 上位机主程序（USB 摄像头或视频）
+│   ├── final.py              # 上位机主程序（USB 摄像头或视频）；设置 SORTER_YOLO26 后加载 YOLO26n
 │   ├── finalcsi.py           # Jetson CSI 摄像头版本
 │   ├── ui.py                 # PyQt5 界面
-│   └── export.py             # Ultralytics 模型导出脚本（GPL-3.0）
+│   ├── detect26.py           # YOLO26 检测适配
+│   ├── demo26.py             # 图片或摄像头预览（不打开串口）
+│   ├── studio.py             # 识别与分拣实验台（本机模拟）
+│   └── replay.py             # 多帧确认与分拣指令映射
+├── legacy/                   # 旧版上位机程序、旧权重与旧训练结果（对照组）
+│   ├── python/
+│   └── training_results/
 ├── arduino/
 │   ├── all_arduino.ino       # 下位机整合程序
 │   ├── modules/              # 满载检测、压缩机构等模块
@@ -296,4 +312,4 @@ best.val(data=str(config), device="0", imgsz=640, batch=1, workers=0, plots=True
 
 ## 📄 许可证
 
-本项目暂未指定开源许可证。YOLO26 所依赖的 Ultralytics 采用 AGPL-3.0 许可证；仓库中的第三方文件 `python/export.py` 来自 Ultralytics，遵循 GPL-3.0。
+本项目暂未指定开源许可证。YOLO26 所依赖的 Ultralytics 采用 AGPL-3.0 许可证；仓库中的第三方文件 `legacy/python/export.py` 来自 Ultralytics，遵循 GPL-3.0。

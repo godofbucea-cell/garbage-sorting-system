@@ -5,7 +5,13 @@ from PyQt5.QtWidgets import QMessageBox
 from PyQt5.QtWidgets import QApplication, QMainWindow, QLabel, QVBoxLayout, QWidget
 from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QPixmap
-from yolov5api import detect
+import os
+from pathlib import Path
+new_weights = os.environ.get('SORTER_YOLO26')
+if new_weights:
+    import detect26 as detect
+else:
+    from yolov5api import detect
 import serial
 import time
 import ui  # 导入你生成的UI文件
@@ -13,7 +19,10 @@ import ui  # 导入你生成的UI文件
 ser = serial.Serial('/dev/ttyUSB0', 115200)
 
 #yolov5模型加载
-detect.setup('chusai100.pt','data/detect(1).yaml',0.2,0.6)
+if new_weights:
+    detect.setup(new_weights, Path(__file__).with_name('chusai41.json'), 0.2, 0.6)
+else:
+    detect.setup('chusai100.pt','data/detect(1).yaml',0.2,0.6)
 # detect.setup('best.pt','data1.yaml',0.2,0.6)
 
 MAX_TRASH_COUNT = 30
